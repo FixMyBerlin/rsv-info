@@ -71,7 +71,6 @@ export const DynamicMap = ({ geometry }: Props) => {
         mapStyle={`${maptilerBaseUrl}/style.json?key=${maptilerKey}`}
         maxBounds={bboxView as BBox2d}
         attributionControl={false}
-        RTLTextPlugin={false}
         scrollZoom={isScreenHorizontal}
         onMoveEnd={(event: ViewStateChangeEvent) => {
           const { latitude, longitude, zoom } = event.viewState
