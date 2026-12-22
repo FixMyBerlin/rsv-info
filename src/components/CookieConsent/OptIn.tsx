@@ -1,9 +1,8 @@
 import Link from '@components/links/Link'
 import { buttonStylesForGreenLinkElement } from '@components/links/styles'
-import { setOptInCookie } from './storage'
 
 type Props = {
-  setConsent: (val: boolean | null) => void
+  setConsent: (val: boolean) => void
 }
 
 export const OptIn = ({ setConsent }: Props) => {
@@ -29,7 +28,6 @@ export const OptIn = ({ setConsent }: Props) => {
             type="submit"
             onClick={() => {
               setConsent(true)
-              setOptInCookie(true)
             }}
           >
             Ja, ich stimme zu
@@ -39,7 +37,6 @@ export const OptIn = ({ setConsent }: Props) => {
             type="button"
             onClick={() => {
               setConsent(false)
-              setOptInCookie(false)
             }}
           >
             Ablehnen

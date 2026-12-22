@@ -1,8 +1,7 @@
 import { OptIn } from '@components/CookieConsent/OptIn'
-import { getOptInCookie } from '@components/CookieConsent/storage'
+import { useOptInConsent } from '@components/CookieConsent/useOptInConsent'
 import { clsx } from 'clsx'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { useState } from 'react'
 import { navHeightClasssName } from 'src/layouts/navigation/Navigation'
 import { hasMapGeometry } from 'src/lib/trassenscout/emptyGeometry'
 import type { GeometrySchema } from 'src/types/geometry'
@@ -21,7 +20,7 @@ export const RSVMap = ({ geometry, staticMap }: Props) => {
     features: geometry.features.filter((feature) => !feature.properties.discarded),
   }
   const showMap = hasMapGeometry(geometry)
-  const [consent, setConsent] = useState<boolean | null>(() => getOptInCookie())
+  const [consent, setConsent] = useOptInConsent()
   return (
     <div className="relative h-full max-h-full w-full max-w-full bg-[#F9FAFC]">
       {showMap && consent === null && (

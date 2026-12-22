@@ -1,10 +1,9 @@
 import Link from '@components/links/Link'
 import { buttonStylesForGreenLinkElement } from '@components/links/styles'
-import { useState } from 'react'
-import { getOptInCookie, setOptInCookie } from './storage'
+import { useOptInConsent } from './useOptInConsent'
 
 export const OptOut = () => {
-  const [consent, setConsent] = useState<boolean | null>(() => getOptInCookie())
+  const [consent, setConsent] = useOptInConsent()
   if (!consent) {
     if (consent == null) {
       return (
@@ -27,7 +26,6 @@ export const OptOut = () => {
           type="button"
           onClick={() => {
             setConsent(true)
-            setOptInCookie(true)
           }}
         >
           Ja, ich stimme zu
@@ -49,7 +47,6 @@ export const OptOut = () => {
         type="button"
         onClick={() => {
           setConsent(false)
-          setOptInCookie(false)
         }}
       >
         Einwilligung Zurückziehen
